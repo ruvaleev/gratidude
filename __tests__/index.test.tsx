@@ -61,6 +61,26 @@ describe('Index Screen', () => {
   });
 
   describe('when user has a gratitude or praise in store already', () => {
+    it.each([
+      ['praises', userPraise],
+      ['gratitudes', userGratitude],
+    ] as const)('user can edit a %s entry in place', (track, text) => {
+      const store = createStore({
+        date: { selectedDate: today },
+        [track]: { items: { [today]: [entry(text, 2)] } },
+      });
+      const component = renderWithProviders(<Index />, { store });
+      const row = `${track}ListItem-test-${text}`;
+
+      fireEvent.press(component.getByTestId(row));
+      fireEvent.changeText(component.getByTestId(`${row}Input`), 'Rewritten');
+      fireEvent.press(component.getByTestId(`${row}Save`));
+
+      expect(within(component.getByTestId(`${track}List`)).getByText('Rewritten')).toBeTruthy();
+      const [saved] = store.getState()[track].items[today];
+      expect(saved).toMatchObject({ text: 'Rewritten', points: 2, id: `test-${text}` });
+    });
+
     describe('on Android', () => {
       beforeEach(() => {
         setPlatform('android');

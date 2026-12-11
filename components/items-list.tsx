@@ -1,16 +1,31 @@
-import { colors } from "@/constants/theme";
+import EditableEntry from "@/components/editable-entry";
+import { colors, spacing } from "@/constants/theme";
 import type { Entry } from "@/store/types";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
-export default function ItemsList({ items, testID }: { items: Entry[], testID: string }) {
+export default function ItemsList({
+  items,
+  testID,
+  onEdit,
+  onEditFocus,
+}: {
+  items: Entry[];
+  testID: string;
+  onEdit: (id: string, text: string) => void;
+  onEditFocus?: () => void;
+}) {
   return (
     items.length > 0
       ? (
         <View style={styles.listContainer} testID={testID}>
           {items.map((item: Entry) => (
-            <View key={item.id} style={styles.listItem}>
-              <Text style={styles.sectionTitle}>{item.text}</Text>
-            </View>
+            <EditableEntry
+              key={item.id}
+              item={item}
+              testID={`${testID}Item-${item.id}`}
+              onSave={(text) => onEdit(item.id, text)}
+              onFocus={onEditFocus}
+            />
           ))}
         </View>
       )
@@ -19,19 +34,10 @@ export default function ItemsList({ items, testID }: { items: Entry[], testID: s
 }
 
 const styles = StyleSheet.create({
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "300",
-    letterSpacing: 1,
-    color: colors.text, // stone-700
-  },
   listContainer: {
-    paddingTop: 16,
+    paddingTop: spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: colors.borderSoft, // stone-200/50
-    gap: 16,
-  },
-  listItem: {
-    paddingHorizontal: 16,
+    borderTopColor: colors.borderSoft,
+    gap: spacing.xs,
   },
 });
