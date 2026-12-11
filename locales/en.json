@@ -22,6 +22,12 @@
     "praiseTitle": "I praise myself for...",
     "thank": "Thank"
   },
+  "entry": {
+    "delete": "Delete",
+    "editHint": "Opens the entry for editing",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
   "tabs": {
     "garden": "Garden",
     "week": "Week",

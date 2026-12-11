@@ -52,6 +52,14 @@ export default function createEntriesSlice(name: 'praises' | 'gratitudes') {
         }
       },
 
+      edit: (state, action: PayloadAction<{ date: string; id: string; text: string }>) => {
+        const { date, id, text } = action.payload;
+        const entry = state.items[date]?.find((item: Entry) => item.id === id);
+        if (entry) {
+          entry.text = text;
+        }
+      },
+
       setPoints: (state, action: PayloadAction<{ date: string; id: string; points: number }>) => {
         const { date, id, points } = action.payload;
         const entry = state.items[date]?.find((item: Entry) => item.id === id);
