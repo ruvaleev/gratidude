@@ -16,12 +16,15 @@ import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 export default function EditableEntry({
   item,
   onSave,
+  onDelete,
   onFocus,
   testID,
 }: {
   item: Entry;
   /** Called with the trimmed text, only when it actually changed. */
   onSave: (text: string) => void;
+  /** Offered only inside the open form, so the list itself stays clean. */
+  onDelete: () => void;
   /** Lets the screen lift the field above the keyboard. */
   onFocus?: () => void;
   testID: string;
@@ -89,6 +92,14 @@ export default function EditableEntry({
       />
 
       <View style={styles.actions}>
+        <Pressable
+          testID={`${testID}Delete`}
+          onPress={onDelete}
+          hitSlop={spacing.sm}
+          style={({ pressed }) => [styles.action, styles.deleteAction, pressed && styles.actionPressed]}
+        >
+          <Text style={[styles.actionText, styles.deleteText]}>{t("entry.delete")}</Text>
+        </Pressable>
         <Pressable
           testID={`${testID}Cancel`}
           onPress={cancel}
@@ -159,6 +170,13 @@ const styles = StyleSheet.create({
   },
   action: {
     paddingVertical: spacing.xs,
+  },
+  /** Pushed to the far left, away from «Save», so it is not hit by accident. */
+  deleteAction: {
+    marginRight: "auto",
+  },
+  deleteText: {
+    color: colors.danger,
   },
   actionPressed: {
     opacity: 0.6,

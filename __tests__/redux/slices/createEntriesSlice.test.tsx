@@ -1,5 +1,5 @@
-import { editGratitude } from '@/store/slices/gratitudesSlice';
-import { editPraise } from '@/store/slices/praisesSlice';
+import { editGratitude, removeGratitude } from '@/store/slices/gratitudesSlice';
+import { editPraise, removePraise } from '@/store/slices/praisesSlice';
 import { createStore, entry, textsOf } from '../../utils';
 
 describe('edit', () => {
@@ -36,5 +36,29 @@ describe('edit', () => {
     store.dispatch(editPraise({ date, id: 'missing', text: 'x' }));
 
     expect(store.getState().praises.items).toEqual({ [date]: [entry('ran')] });
+  });
+});
+
+describe('remove', () => {
+  const date = '05.03.2026';
+
+  it('drops one praise and keeps the rest of the day', () => {
+    const store = createStore({
+      praises: { items: { [date]: [entry('ran'), entry('read')] } },
+    });
+
+    store.dispatch(removePraise({ date, id: 'test-ran' }));
+
+    expect(textsOf(store.getState().praises.items[date])).toEqual(['read']);
+  });
+
+  it('drops the day itself once its last gratitude is gone', () => {
+    const store = createStore({
+      gratitudes: { items: { [date]: [entry('sun')] } },
+    });
+
+    store.dispatch(removeGratitude({ date, id: 'test-sun' }));
+
+    expect(store.getState().gratitudes.items).toEqual({});
   });
 });

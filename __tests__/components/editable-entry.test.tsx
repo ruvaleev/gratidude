@@ -5,10 +5,17 @@ import { entry } from '../utils';
 
 describe('EditableEntry', () => {
   const renderEntry = (onSave = jest.fn(), onFocus?: () => void) => {
+    const onDelete = jest.fn();
     const utils = render(
-      <EditableEntry item={entry('walked the dog')} onSave={onSave} onFocus={onFocus} testID="row" />
+      <EditableEntry
+        item={entry('walked the dog')}
+        onSave={onSave}
+        onDelete={onDelete}
+        onFocus={onFocus}
+        testID="row"
+      />
     );
-    return { ...utils, onSave };
+    return { ...utils, onSave, onDelete };
   };
 
   it('shows the text without a field until tapped', () => {
@@ -90,5 +97,23 @@ describe('EditableEntry', () => {
     fireEvent(getByTestId('rowInput'), 'focus');
 
     expect(onFocus).toHaveBeenCalled();
+  });
+
+  describe('delete', () => {
+    it('is hidden until the entry is opened', () => {
+      const { queryByTestId } = renderEntry();
+
+      expect(queryByTestId('rowDelete')).toBeNull();
+    });
+
+    it('is offered in the open form and reports the deletion', () => {
+      const { getByTestId, onDelete, onSave } = renderEntry();
+
+      fireEvent.press(getByTestId('row'));
+      fireEvent.press(getByTestId('rowDelete'));
+
+      expect(onDelete).toHaveBeenCalledTimes(1);
+      expect(onSave).not.toHaveBeenCalled();
+    });
   });
 });

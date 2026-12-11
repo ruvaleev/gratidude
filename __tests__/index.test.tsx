@@ -64,6 +64,26 @@ describe('Index Screen', () => {
     it.each([
       ['praises', userPraise],
       ['gratitudes', userGratitude],
+    ] as const)('user can delete a %s entry from the open form', (track, text) => {
+      const store = createStore({
+        date: { selectedDate: today },
+        [track]: { items: { [today]: [entry(text), entry('keep me')] } },
+      });
+      const component = renderWithProviders(<Index />, { store });
+      const row = `${track}ListItem-test-${text}`;
+
+      fireEvent.press(component.getByTestId(row));
+      fireEvent.press(component.getByTestId(`${row}Delete`));
+
+      const list = component.getByTestId(`${track}List`);
+      expect(within(list).queryByText(text)).toBeNull();
+      expect(within(list).getByText('keep me')).toBeTruthy();
+      expect(textsOf(store.getState()[track].items[today])).toEqual(['keep me']);
+    });
+
+    it.each([
+      ['praises', userPraise],
+      ['gratitudes', userGratitude],
     ] as const)('user can edit a %s entry in place', (track, text) => {
       const store = createStore({
         date: { selectedDate: today },

@@ -11,6 +11,7 @@ describe('Section', () => {
         sectionId="praises"
         onSubmit={jest.fn()}
         onEdit={jest.fn()}
+        onDelete={jest.fn()}
         buttonText="Praise"
         onFieldFocus={onFieldFocus}
       />

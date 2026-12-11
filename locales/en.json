@@ -23,6 +23,7 @@
     "thank": "Thank"
   },
   "entry": {
+    "delete": "Delete",
     "editHint": "Opens the entry for editing",
     "save": "Save",
     "cancel": "Cancel"

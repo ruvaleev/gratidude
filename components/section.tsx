@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function Section(
-  { title, items, sectionId, onSubmit, onEdit, buttonText, onFieldFocus }:
+  { title, items, sectionId, onSubmit, onEdit, onDelete, buttonText, onFieldFocus }:
   {
     title: string,
     items: Entry[],
@@ -15,6 +15,7 @@ export default function Section(
     onSubmit: (value: string) => void,
     /** Rewrites an existing entry of this section. */
     onEdit: (id: string, text: string) => void,
+    onDelete: (id: string) => void,
     buttonText: string,
     /**
      * Called when the field is focused, with the offset of the section's bottom
@@ -52,6 +53,7 @@ export default function Section(
         items={items}
         testID={`${sectionId}List`}
         onEdit={onEdit}
+        onDelete={onDelete}
         // An edited line sits inside the section, so lifting its bottom edge shows it too.
         onEditFocus={() => onFieldFocus?.(bottomY)}
       />

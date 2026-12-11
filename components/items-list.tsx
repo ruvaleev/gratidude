@@ -7,11 +7,13 @@ export default function ItemsList({
   items,
   testID,
   onEdit,
+  onDelete,
   onEditFocus,
 }: {
   items: Entry[];
   testID: string;
   onEdit: (id: string, text: string) => void;
+  onDelete: (id: string) => void;
   onEditFocus?: () => void;
 }) {
   return (
@@ -24,6 +26,7 @@ export default function ItemsList({
               item={item}
               testID={`${testID}Item-${item.id}`}
               onSave={(text) => onEdit(item.id, text)}
+              onDelete={() => onDelete(item.id)}
               onFocus={onEditFocus}
             />
           ))}
